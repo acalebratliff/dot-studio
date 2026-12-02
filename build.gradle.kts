@@ -64,7 +64,8 @@ intellijPlatform {
             }
             recommended()
         }
-        failureLevel = VerifyPluginTask.FailureLevel.ALL
+        // Every level except deprecated usages; checkDeprecatedUsages below allows exactly one of those.
+        failureLevel = VerifyPluginTask.FailureLevel.ALL - VerifyPluginTask.FailureLevel.DEPRECATED_API_USAGES
     }
 }
 
@@ -73,6 +74,40 @@ tasks.verifyPlugin {
     // checkout on the machine, so concurrent runs from two worktrees corrupt each other. Give each checkout its own.
     val verifierHome = layout.buildDirectory.dir("pluginVerifierHome").get().asFile
     systemProperty("plugin.verifier.home.dir", verifierHome.absolutePath)
+}
+
+// One deprecated API usage is allowed, and nothing else (DECISIONS.md, 2026-12-02). FileEditorManager.openFile(VirtualFile,
+// boolean) is deprecated in 2026.3 and its replacement requestOpenFile is Experimental, which the standards forbid:
+// https://github.com/JetBrains/intellij-community/blob/idea/263.8311.100/platform/analysis-api/src/com/intellij/openapi/fileEditor/FileEditorManager.kt
+// Revisit when requestOpenFile is no longer Experimental. The verifier's ignore file cannot cover deprecated usages.
+// Fails closed: with no verifier report at all the check fails.
+val checkDeprecatedUsages = tasks.register("checkDeprecatedUsages") {
+    group = "verification"
+    description = "Fails if the Plugin Verifier reports a deprecated API usage other than the one allowed."
+    val reports = layout.buildDirectory.dir("reports/pluginVerifier")
+    doLast {
+        val allowed = Regex(
+            """Deprecated method com\.intellij\.openapi\.fileEditor\.FileEditorManager\.openFile\(""" +
+                """com\.intellij\.openapi\.vfs\.VirtualFile \w+, boolean \w+\) .* is invoked in """ +
+                """io\.github\.acalebratliff\.dotstudio\.DotUnloadListener\.pluginLoaded\(.*""",
+        )
+        val files = reports.get().asFile.walkTopDown().filter { it.isFile }.toList()
+        if (files.none { it.name == "verification-verdict.txt" }) {
+            throw GradleException("No Plugin Verifier report under ${reports.get().asFile}; run verifyPlugin first")
+        }
+        val unexpected = buildList {
+            for (file in files.filter { it.name == "deprecated-usages.txt" }) {
+                file.readLines().filter { it.isNotBlank() && !allowed.matches(it) }.forEach { add("${file.path}: $it") }
+            }
+        }
+        if (unexpected.isNotEmpty()) {
+            throw GradleException("Deprecated API usages other than the allowed one:\n" + unexpected.joinToString("\n"))
+        }
+    }
+}
+
+tasks.verifyPlugin {
+    finalizedBy(checkDeprecatedUsages)
 }
 
 tasks.test {
