@@ -1,6 +1,6 @@
 # DOT Studio
 
-A JetBrains IDE plugin for [Graphviz](https://graphviz.org/) DOT files, with a live preview. It works in IDEs from 2025.2 (build 252) to 2026.2 (build 262).
+A JetBrains IDE plugin for [Graphviz](https://graphviz.org/) DOT files, with a live preview. It works in IDEs from 2025.2 (build 252) to 2026.3 (build 263).
 
 ## Features
 

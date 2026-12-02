@@ -43,6 +43,9 @@ internal class DotUnloadListener(
         for (project in ProjectManager.getInstance().openProjects) {
             val urls = System.clearProperty(reopenKey(project))?.split(URL_SEPARATOR) ?: continue
             val editors = FileEditorManager.getInstance(project)
+            // Deprecated in 2026.3. The replacement it names, requestOpenFile, is Experimental, and
+            // OpenFileDescriptor.navigate can fall back to other targets, so this call stays;
+            // checkDeprecatedUsages in build.gradle.kts allows this one usage.
             urls.mapNotNull(VirtualFileManager.getInstance()::findFileByUrl).forEach { editors.openFile(it, false) }
         }
     }

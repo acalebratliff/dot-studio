@@ -196,7 +196,7 @@ Source: https://github.com/JetBrains/intellij-platform-plugin-template, read 202
 
 ### 4.4 Plugin Verifier in CI
 - `./gradlew verifyPlugin` runs on every PR, against `select { sinceBuild = "252"; untilBuild = "<top>.*" }` plus `recommended()`. https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-tasks.html
-- `failureLevel` includes `COMPATIBILITY_PROBLEMS`, `INTERNAL_API_USAGES`, `DEPRECATED_API_USAGES`, `SCHEDULED_FOR_REMOVAL_API_USAGES`, `EXPERIMENTAL_API_USAGES`, `OVERRIDE_ONLY_API_USAGES`, `NON_EXTENDABLE_API_USAGES`, `PLUGIN_STRUCTURE_WARNINGS`, `MISSING_DEPENDENCIES`, `INVALID_PLUGIN` and `NOT_DYNAMIC`. That is every level; none are exempted.
+- `failureLevel` includes `COMPATIBILITY_PROBLEMS`, `INTERNAL_API_USAGES`, `DEPRECATED_API_USAGES`, `SCHEDULED_FOR_REMOVAL_API_USAGES`, `EXPERIMENTAL_API_USAGES`, `OVERRIDE_ONLY_API_USAGES`, `NON_EXTENDABLE_API_USAGES`, `PLUGIN_STRUCTURE_WARNINGS`, `MISSING_DEPENDENCIES`, `INVALID_PLUGIN` and `NOT_DYNAMIC`. That was every level. Since 2026-12-02 (DECISIONS.md) `DEPRECATED_API_USAGES` is checked by `checkDeprecatedUsages` instead, which allows exactly one listed usage and fails on any other.
 
 ## 5. Supply chain and security
 
