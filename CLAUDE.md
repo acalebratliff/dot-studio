@@ -14,7 +14,7 @@
 | Market Analyst | Sonnet | Competitor watch, post-launch metrics |
 
 ## Rules
-- **Scope** comes from `~/Vaults/projects/dot-plugin/build-execution-brief.md`. Work outside it goes to the Product Owner first.
+- **Scope** comes from the build brief in the Product Owner's private notes. Work outside it goes to the Product Owner first.
 - **Standards:** every change follows `CODING-STANDARDS.md`.
 - **PR path:** engineer (feature branch, own git worktree) → Code Reviewer → Lead (integration, CI green) → Product Owner merges. Never push to `main`, never force-push.
 - **Commits and PRs** never contain Claude session URLs (Product Owner's global rule).
