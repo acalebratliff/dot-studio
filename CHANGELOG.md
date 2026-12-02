@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-02
+
+### Changed
+
+- Works in IntelliJ IDEA 2026.3 (build 263) ([#51](https://github.com/acalebratliff/dot-studio/issues/51))
+
 ## [1.0.0] - 2026-10-02
 
 ### Added

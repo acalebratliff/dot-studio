@@ -51,7 +51,7 @@ intellijPlatform {
     pluginConfiguration {
         ideaVersion {
             sinceBuild = "252"
-            untilBuild = "262.*"
+            untilBuild = "263.*"
         }
     }
 
@@ -60,7 +60,7 @@ intellijPlatform {
             select {
                 types = listOf(IntelliJPlatformType.IntellijIdea)
                 sinceBuild = "252"
-                untilBuild = "262.*"
+                untilBuild = "263.*"
             }
             recommended()
         }
