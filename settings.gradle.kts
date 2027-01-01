@@ -6,7 +6,7 @@ pluginManagement {
     plugins {
         id("org.jetbrains.kotlin.jvm") version "2.3.21"
         id("org.jetbrains.changelog") version "2.5.0"
-        id("org.jmailen.kotlinter") version "5.7.0"
+        id("org.jmailen.kotlinter") version "6.0.0"
     }
 }
 
